@@ -2,7 +2,6 @@
   "name": "multilipi-nexus-lab",
   "version": "2.4.0",
   "description": "MultiLipi Nexus Extreme Edge & Complex Feature Stress Lab",
-  "main": "server.py",
   "scripts": {
     "start": "python server.py --port 8088",
     "serve": "npx serve ."

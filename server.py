@@ -218,6 +218,10 @@ class NexusStressServerHandler(BaseHTTPRequestHandler):
             self.send_error(500, f"Internal Server Error: {e}")
 
 
+# Vercel Serverless Function Handler Alias
+handler = NexusStressServerHandler
+
+
 def run_server(host="127.0.0.1", port=8088):
     server_address = (host, port)
     httpd = HTTPServer(server_address, NexusStressServerHandler)
