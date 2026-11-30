@@ -1,0 +1,3 @@
+/:lang/pages/*  /pages/:splat  200
+/:lang/         /index.html    200
+/:lang          /index.html    200

@@ -1,0 +1,24 @@
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, POST, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type, Authorization, X-Requested-With, X-MultiLipi-Token"
+
+[[redirects]]
+  from = "/:lang/pages/*"
+  to = "/pages/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/:lang/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/:lang"
+  to = "/index.html"
+  status = 200

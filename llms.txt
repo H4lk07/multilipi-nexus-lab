@@ -1,0 +1,21 @@
+# MultiLipi Nexus Stress Lab
+> Enterprise Extreme Edge & Complex Feature Stress Portal
+
+MultiLipi Nexus is an advanced internationalization stress-testing site providing complex DOM structures, Shadow DOM components, bidirectional text formatting, and JSON-LD schema parsing.
+
+## Available Modules
+- [/](http://127.0.0.1:8088/): Master Overview and Invariant Status
+- [/pages/dynamic_dom_and_shadow.html](http://127.0.0.1:8088/pages/dynamic_dom_and_shadow.html): Web Components, ShadowRoot v1, MutationObserver injections, and live virtual DOM calculator
+- [/pages/forms_and_security.html](http://127.0.0.1:8088/pages/forms_and_security.html): Nonce fields, CSRF tokens, masked credit card numbers, and validation errors
+- [/pages/typography_and_bidi.html](http://127.0.0.1:8088/pages/typography_and_bidi.html): Bidirectional (BiDi) RTL text, KaTeX mathematical formulas, and vertical East Asian scripts
+- [/pages/svg_canvas_media.html](http://127.0.0.1:8088/pages/svg_canvas_media.html): SVG text nodes, Canvas rasterization, media translation dictionaries, and ARIA attributes
+- [/pages/seo_schema_llms.html](http://127.0.0.1:8088/pages/seo_schema_llms.html): Multi-entity JSON-LD @graph schemas, OpenGraph tags, and alternate hreflang clusters
+
+## Supported Language Routes
+- English (Source): http://127.0.0.1:8088/
+- Albanian (/sq/): http://127.0.0.1:8088/sq/
+- Danish (/da/): http://127.0.0.1:8088/da/
+- Japanese (/ja/): http://127.0.0.1:8088/ja/
+- Swiss German (/de-ch/): http://127.0.0.1:8088/de-ch/
+- Arabic (/ar/): http://127.0.0.1:8088/ar/
+- Hindi (/hi/): http://127.0.0.1:8088/hi/

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SVG, Canvas & Media Dictionary — MultiLipi Nexus</title>
+  <meta name="description" content="Tests SVG embedded text nodes, dynamic canvas graphics, localized media replacement dictionaries, and accessible aria-labels.">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/stress_components.js" defer></script>
+</head>
+<body>
+
+  <header class="nexus-header">
+    <a href="/" class="brand-badge">
+      <span>MultiLipi Nexus</span>
+      <span class="pill notranslate">MEDIA-SVG</span>
+    </a>
+    <nav class="nexus-nav">
+      <a href="/">Overview</a>
+      <a href="/pages/dynamic_dom_and_shadow.html">Shadow DOM</a>
+      <a href="/pages/forms_and_security.html">Forms & Security</a>
+      <a href="/pages/typography_and_bidi.html">BiDi & Typography</a>
+      <a href="/pages/svg_canvas_media.html" class="active">Media & SVG</a>
+      <a href="/pages/seo_schema_llms.html">SEO & LLMs</a>
+    </nav>
+  </header>
+
+  <main class="nexus-main">
+    <section class="hero-section">
+      <h1>SVG, Canvas & Media Dictionary</h1>
+      <p>Validating graphic elements, embedded SVG vectors, HTML5 dynamic canvas rendering, and media localization hooks.</p>
+    </section>
+
+    <!-- SVG Text Node Testing Panel -->
+    <section class="stress-panel">
+      <h3>1. Inline SVG Vector with Embedded &lt;text&gt; Nodes</h3>
+      <p style="color: #94a3b8; margin-bottom: 1.5rem;">Embedded SVG text nodes should be discoverable by translation scrapers while maintaining their vector geometry coordinates (x, y, dx, dy):</p>
+
+      <div style="background: #0f172a; padding: 1.5rem; border-radius: 0.5rem; text-align: center;">
+        <svg width="450" height="140" viewBox="0 0 450 140" style="max-width: 100%;">
+          <rect x="10" y="10" width="430" height="120" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+          <circle cx="50" cy="70" r="25" fill="#3b82f6" opacity="0.8"/>
+          <text x="50" y="76" font-size="20" fill="#ffffff" text-anchor="middle" font-family="sans-serif">&#10003;</text>
+          <text x="95" y="55" font-size="16" fill="#f8fafc" font-weight="bold" font-family="sans-serif">Global Content Delivery Network</text>
+          <text x="95" y="80" font-size="13" fill="#94a3b8" font-family="sans-serif">Multi-region edge proxy with real-time DOM translation</text>
+          <text x="95" y="102" font-size="11" fill="#38bdf8" font-family="monospace" class="notranslate">TTL: 86400s | Edge PoP: LHR14</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- HTML5 Canvas Rendering Panel -->
+    <section class="stress-panel">
+      <h3>2. HTML5 Canvas Dynamic Text Engine</h3>
+      <p style="color: #94a3b8; margin-bottom: 1.5rem;">Canvas rendering takes place on pixel bitmaps. Translation systems must avoid corrupting or crashing canvas drawing contexts:</p>
+
+      <div style="background: #0f172a; padding: 1rem; border-radius: 0.5rem; text-align: center;">
+        <canvas id="stress-canvas" width="450" height="100" style="max-width: 100%; border: 1px dashed #334155; border-radius: 6px;"></canvas>
+      </div>
+
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          const canvas = document.getElementById('stress-canvas');
+          if (canvas && canvas.getContext) {
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(0, 0, 450, 100);
+            
+            ctx.fillStyle = '#60a5fa';
+            ctx.font = 'bold 15px sans-serif';
+            ctx.fillText('Canvas Render Context Active', 25, 40);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '12px sans-serif';
+            ctx.fillText('Rendered via ctx.fillText() pixel rasterization pipeline', 25, 68);
+          }
+        });
+      </script>
+    </section>
+
+    <!-- Media Swapping via Attributes -->
+    <section class="stress-panel">
+      <h3>3. Localized Media Dictionaries & Accessibility ARIA Attributes</h3>
+      <p style="color: #94a3b8; margin-bottom: 1.5rem;">Tests localized image swapping (e.g. changing infographic language) using <code>data-multilipi-media-src</code>, as well as screen-reader <code>aria-label</code> translations:</p>
+
+      <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+        <div>
+          <img src="https://via.placeholder.com/320x160/1e293b/60a5fa?text=English+Infographic" 
+               data-multilipi-media-src='{"hi": "https://via.placeholder.com/320x160/1e293b/60a5fa?text=Hindi+Infographic", "ja": "https://via.placeholder.com/320x160/1e293b/60a5fa?text=Japanese+Infographic"}' 
+               alt="Enterprise Cloud Architecture Diagram" 
+               style="border-radius: 8px; border: 1px solid #334155; max-width: 100%;">
+          <span style="font-size: 0.75rem; color: #64748b; display: block; margin-top: 0.25rem;">Image swaps dynamically on locale switch</span>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <button class="btn-link" aria-label="Download Full Architecture PDF Document" title="Click to initiate download">
+            <span>&darr;</span>
+            <span>Download Architecture Blueprint</span>
+          </button>
+          <span style="font-size: 0.75rem; color: #94a3b8;">Inspect <code>aria-label</code> to verify accessibility attribute localization</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nexus-footer">
+    <p>MultiLipi Nexus Lab &bull; Media & SVG Module</p>
+  </footer>
+
+</body>
+</html>

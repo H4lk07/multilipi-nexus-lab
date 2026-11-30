@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typography & Bidirectional (BiDi) Stress — MultiLipi Nexus</title>
+  <meta name="description" content="Tests complex typography, mixed LTR/RTL text streams, KaTeX mathematical formulas, CJK character sets, and CSS text-overflow.">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/stress_components.js" defer></script>
+</head>
+<body>
+
+  <header class="nexus-header">
+    <a href="/" class="brand-badge">
+      <span>MultiLipi Nexus</span>
+      <span class="pill notranslate">BIDI-TYPOGRAPHY</span>
+    </a>
+    <nav class="nexus-nav">
+      <a href="/">Overview</a>
+      <a href="/pages/dynamic_dom_and_shadow.html">Shadow DOM</a>
+      <a href="/pages/forms_and_security.html">Forms & Security</a>
+      <a href="/pages/typography_and_bidi.html" class="active">BiDi & Typography</a>
+      <a href="/pages/svg_canvas_media.html">Media & SVG</a>
+      <a href="/pages/seo_schema_llms.html">SEO & LLMs</a>
+    </nav>
+  </header>
+
+  <main class="nexus-main">
+    <section class="hero-section">
+      <h1>Bidirectional Text & Complex Typography</h1>
+      <p>Probing text direction switches (Arabic/Hebrew mixed with English terms), vertical East Asian typography, math expressions, and narrow container overflows.</p>
+    </section>
+
+    <!-- BiDi Mixed Stream Panel -->
+    <section class="stress-panel">
+      <h3>1. Bidirectional Text (RTL Embedded with LTR Code)</h3>
+      <p style="color: #94a3b8; margin-bottom: 1rem;">When translating into RTL languages (e.g. Arabic or Hebrew), technical terms, URLs, and code spans must maintain correct left-to-right inline flow without reversing punctuation:</p>
+
+      <div class="rtl-container">
+        <p style="font-size: 1.1rem; line-height: 1.8;">
+          يقوم نظام <span dir="ltr" class="notranslate" style="color: #60a5fa; font-weight: 600;">MultiLipi Edge Worker</span> بمعالجة الطلبات بسرعة فائقة باستخدام 
+          <code dir="ltr" class="notranslate" style="background: #1e293b; padding: 2px 6px; border-radius: 4px; color: #38bdf8;">GET /wp-json/multilipi/v1/translate</code> 
+          لضمان تزامن ذاكرة الترجمة عبر جميع القنوات.
+        </p>
+      </div>
+
+      <div style="margin-top: 1rem; padding: 1rem; background: #0f172a; border-radius: 0.5rem;">
+        <p style="font-size: 0.95rem; color: #cbd5e1;">
+          <strong>LTR Equivalent:</strong> The <span class="notranslate" style="color: #60a5fa;">MultiLipi Edge Worker</span> processes requests with ultra-low latency via the <code class="notranslate" style="color: #38bdf8;">GET /wp-json/multilipi/v1/translate</code> endpoint to maintain Translation Memory parity.
+        </p>
+      </div>
+    </section>
+
+    <!-- Mathematical Formulas & KaTeX Representation -->
+    <section class="stress-panel">
+      <h3>2. Mathematical & Scientific Formula Immunity</h3>
+      <p style="color: #94a3b8; margin-bottom: 1.5rem;">Mathematical syntax, LaTeX expressions, and KaTeX notation must never be translated as prose:</p>
+
+      <div style="background: #0f172a; padding: 1.25rem; border-radius: 0.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+        <div style="font-family: 'Times New Roman', Times, serif; font-size: 1.25rem; color: #f8fafc;" class="notranslate" data-multilipi-ignore="true">
+          $$\oint_C \mathbf{B} \cdot d\boldsymbol{\ell} = \mu_0 \left( I_{\text{enc}} + \varepsilon_0 \frac{d\Phi_E}{dt} \right)$$
+        </div>
+        <p style="font-size: 0.85rem; color: #94a3b8;">
+          Maxwell's Ampère-Maxwell Law in differential form: The induced magnetic field along closed curve $C$ is proportional to enclosed current $I_{\text{enc}}$ plus displacement current rate.
+        </p>
+      </div>
+    </section>
+
+    <!-- Vertical Writing Mode & Compound Word Overflow -->
+    <section class="stress-panel">
+      <h3>3. East Asian Vertical Text & Compound Word Overflow</h3>
+      <p style="color: #94a3b8; margin-bottom: 1.5rem;">Tests vertical orientation writing modes (Japanese/Traditional Chinese) and German compound word ellipsis clipping:</p>
+
+      <div style="display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap;">
+        <!-- Vertical Box -->
+        <div>
+          <span style="font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 0.5rem;">Vertical Writing Mode (writing-mode: vertical-rl):</span>
+          <div class="vertical-text-box">
+            <p>日本語の縦書きレイアウトテスト。システム工学の知見と最先端の翻訳インフラストラクチャ。</p>
+          </div>
+        </div>
+
+        <!-- Overflow Ellipsis Box -->
+        <div>
+          <span style="font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 0.5rem;">Compound Word Overflow Stress (140px fixed width):</span>
+          <div class="overflow-stress-box" title="Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz">
+            Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz
+          </div>
+          <span style="font-size: 0.75rem; color: #64748b; margin-top: 0.25rem; display: block;">Hover to inspect untruncated string tooltip</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nexus-footer">
+    <p>MultiLipi Nexus Lab &bull; BiDi & Typography Module</p>
+  </footer>
+
+</body>
+</html>

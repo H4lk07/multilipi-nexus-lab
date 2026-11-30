@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, POST, OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, Authorization, X-Requested-With, X-MultiLipi-Token" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/(sq|da|ja|de-ch|ar|hi)/pages/:page*", "destination": "/pages/:page*.html" },
+    { "source": "/(sq|da|ja|de-ch|ar|hi)/", "destination": "/index.html" },
+    { "source": "/(sq|da|ja|de-ch|ar|hi)", "destination": "/index.html" },
+    { "source": "/llms.txt", "destination": "/llms.txt" }
+  ]
+}

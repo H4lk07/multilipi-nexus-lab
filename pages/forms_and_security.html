@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forms, Nonces & Security Boundaries — MultiLipi Nexus</title>
+  <meta name="description" content="Tests high-security form boundaries, CSRF token nonces, masked credentials, and input state immunity.">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/stress_components.js" defer></script>
+</head>
+<body>
+
+  <header class="nexus-header">
+    <a href="/" class="brand-badge">
+      <span>MultiLipi Nexus</span>
+      <span class="pill notranslate">SECURITY-FORMS</span>
+    </a>
+    <nav class="nexus-nav">
+      <a href="/">Overview</a>
+      <a href="/pages/dynamic_dom_and_shadow.html">Shadow DOM</a>
+      <a href="/pages/forms_and_security.html" class="active">Forms & Security</a>
+      <a href="/pages/typography_and_bidi.html">BiDi & Typography</a>
+      <a href="/pages/svg_canvas_media.html">Media & SVG</a>
+      <a href="/pages/seo_schema_llms.html">SEO & LLMs</a>
+    </nav>
+  </header>
+
+  <main class="nexus-main">
+    <section class="hero-section">
+      <h1>Forms, Nonces & Security Boundaries</h1>
+      <p>Verifying that translation engines never corrupt security tokens, sensitive input fields, hidden form nonces, or masked payment data.</p>
+    </section>
+
+    <!-- Secure Checkout Simulation Form -->
+    <section class="stress-panel">
+      <h3>1. Enterprise Checkout & Authentication Form</h3>
+      <p style="color: #94a3b8; margin-bottom: 1.5rem;">Labels and placeholders should be accurately translated, while values of hidden nonces, passwords, and security inputs must remain 100% untouched:</p>
+
+      <form id="secure-checkout-form" onsubmit="event.preventDefault(); alert('Form submitted cleanly!');">
+        <!-- Hidden CSRF Nonce -->
+        <input type="hidden" name="csrf_token" id="csrf-token-field" value="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855">
+        <input type="hidden" name="session_nonce" value="nonce_98fa72bb3a">
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="input-fullname">Full Legal Name</label>
+            <input type="text" id="input-fullname" class="form-control" placeholder="e.g. Eleanor Vance" required>
+          </div>
+
+          <div class="form-group">
+            <label for="input-email">Primary Work Email</label>
+            <input type="email" id="input-email" class="form-control" placeholder="user@company.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="input-password">Master Security Key (Password)</label>
+            <input type="password" id="input-password" class="form-control" value="SuperSecretPassword123!" autocomplete="current-password" required>
+          </div>
+
+          <div class="form-group">
+            <label for="input-card">Corporate Credit Card (Masked)</label>
+            <input type="text" id="input-card" class="form-control notranslate" value="4532 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 8891" data-multilipi-ignore="true" readonly>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+          <div class="form-group" style="flex-direction: row; align-items: center; gap: 0.5rem;">
+            <input type="checkbox" id="terms-checkbox" required checked>
+            <label for="terms-checkbox" style="font-size: 0.85rem; color: #cbd5e1;">I accept the <a href="#" style="color: #60a5fa;">Enterprise Terms of Service</a> and Privacy Notice.</label>
+          </div>
+          <button type="submit" class="btn-link">Confirm & Provision</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Dynamic Validation Error Panel -->
+    <section class="stress-panel">
+      <h3>2. Dynamic Form Validation Messages</h3>
+      <p style="color: #94a3b8; margin-bottom: 1.5rem;">Simulated form validation error alerts that appear dynamically when client-side validation triggers:</p>
+
+      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <div style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); padding: 0.75rem 1rem; border-radius: 0.5rem; display: flex; align-items: center; gap: 0.75rem;">
+          <span style="color: #ef4444; font-weight: 700;">&cross;</span>
+          <span style="font-size: 0.9rem; color: #fca5a5;">The email domain provided requires SAML Single Sign-On (SSO) authentication.</span>
+        </div>
+
+        <div style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); padding: 0.75rem 1rem; border-radius: 0.5rem; display: flex; align-items: center; gap: 0.75rem;">
+          <span style="color: #f59e0b; font-weight: 700;">&excl;</span>
+          <span style="font-size: 0.9rem; color: #fcd34d;">Your security token expires in <span class="notranslate" style="font-weight: 600;">14 minutes</span>. Save changes to prevent session termination.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nexus-footer">
+    <p>MultiLipi Nexus Lab &bull; Forms & Security Module</p>
+  </footer>
+
+</body>
+</html>

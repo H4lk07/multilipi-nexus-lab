@@ -1,0 +1,20 @@
+{
+  "name": "multilipi-nexus-lab",
+  "version": "2.4.0",
+  "description": "MultiLipi Nexus Extreme Edge & Complex Feature Stress Lab",
+  "main": "server.py",
+  "scripts": {
+    "start": "python server.py --port 8088",
+    "serve": "npx serve ."
+  },
+  "keywords": [
+    "multilipi",
+    "internationalization",
+    "i18n",
+    "stress-testing",
+    "shadow-dom",
+    "json-ld"
+  ],
+  "author": "MultiLipi QA Team",
+  "license": "MIT"
+}

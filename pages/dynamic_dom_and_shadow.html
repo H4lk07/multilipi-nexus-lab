@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shadow DOM & Dynamic DOM Mutations — MultiLipi Nexus</title>
+  <meta name="description" content="Tests Shadow DOM encapsulation, Web Components, and MutationObserver asynchronous injection resilience.">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/stress_components.js" defer></script>
+</head>
+<body>
+
+  <header class="nexus-header">
+    <a href="/" class="brand-badge">
+      <span>MultiLipi Nexus</span>
+      <span class="pill notranslate">SHADOW-DOM-MODULE</span>
+    </a>
+    <nav class="nexus-nav">
+      <a href="/">Overview</a>
+      <a href="/pages/dynamic_dom_and_shadow.html" class="active">Shadow DOM</a>
+      <a href="/pages/forms_and_security.html">Forms & Security</a>
+      <a href="/pages/typography_and_bidi.html">BiDi & Typography</a>
+      <a href="/pages/svg_canvas_media.html">Media & SVG</a>
+      <a href="/pages/seo_schema_llms.html">SEO & LLMs</a>
+    </nav>
+  </header>
+
+  <main class="nexus-main">
+    <section class="hero-section">
+      <h1>Shadow DOM & Dynamic Mutation Lab</h1>
+      <p>Testing encapsulation boundaries, custom Web Components, and live DOM tree manipulations under high frequency.</p>
+    </section>
+
+    <!-- Shadow DOM Component Panel -->
+    <section class="stress-panel">
+      <h3>1. Web Component with Open ShadowRoot v1</h3>
+      <p style="color: #94a3b8; margin-bottom: 1.5rem;">The component below is attached to a ShadowRoot. Traditional document queries cannot pierce open shadow boundaries without deep traversal:</p>
+      
+      <nexus-shadow-card></nexus-shadow-card>
+    </section>
+
+    <!-- Asynchronous Dynamic Node Injection Panel -->
+    <section class="stress-panel">
+      <h3>2. Asynchronous MutationObserver Injections</h3>
+      <p style="color: #94a3b8; margin-bottom: 1.5rem;">Clicking the button below simulates real-time WebSocket or Server-Sent Events injecting new nodes every 2.5 seconds. MultiLipi's MutationObserver must translate newly added text without triggering infinite re-rendering loops:</p>
+      
+      <div style="margin-bottom: 1rem;">
+        <button id="btn-toggle-mutations" class="btn-link" onclick="toggleMutationStream()">Start Dynamic Injections</button>
+      </div>
+
+      <div id="dynamic-mutation-container" style="min-height: 120px; background: #0f172a; padding: 1rem; border-radius: 0.5rem; border: 1px dashed var(--border-color);">
+        <div class="mutation-stream-item" style="padding: 8px 12px; background: #1e293b; border-radius: 6px; font-size: 13px; color: #94a3b8;">
+          Waiting for telemetry stream activation...
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Calculator Component -->
+    <section class="stress-panel">
+      <h3>3. Real-Time Virtual State & Currency Calculator</h3>
+      <p style="color: #94a3b8; margin-bottom: 1.5rem;">Tests virtual state bindings. Numbers, decimals, and selected currencies must recalculate accurately without translating numeric digits into unexpected words:</p>
+      
+      <div class="form-grid" style="max-width: 600px;">
+        <div class="form-group">
+          <label for="calc-quantity">Seats / Subscriptions</label>
+          <input type="number" id="calc-quantity" class="form-control" value="5" min="1" max="100">
+        </div>
+        <div class="form-group">
+          <label for="calc-currency">Billing Currency</label>
+          <select id="calc-currency" class="form-control">
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="JPY">JPY (¥)</option>
+            <option value="INR">INR (₹)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top: 1.5rem; padding: 1rem; background: #0f172a; border-radius: 0.5rem; display: flex; align-items: center; justify-content: space-between;">
+        <span style="color: #94a3b8;">Calculated Annual Investment:</span>
+        <span id="calc-total-display" class="notranslate" style="font-size: 1.5rem; font-weight: 700; color: #10b981;">$249.95 USD</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nexus-footer">
+    <p>MultiLipi Nexus Lab &bull; Shadow DOM & Mutation Module</p>
+  </footer>
+
+</body>
+</html>
