@@ -4,19 +4,15 @@
 MultiLipi Nexus is an advanced internationalization stress-testing site providing complex DOM structures, Shadow DOM components, bidirectional text formatting, and JSON-LD schema parsing.
 
 ## Available Modules
-- [/](https://531800.xyz/): Master Overview and Invariant Status
-- [/pages/dynamic_dom_and_shadow.html](https://531800.xyz/pages/dynamic_dom_and_shadow.html): Web Components, ShadowRoot v1, MutationObserver injections, and live virtual DOM calculator
-- [/pages/forms_and_security.html](https://531800.xyz/pages/forms_and_security.html): Nonce fields, CSRF tokens, masked credit card numbers, and validation errors
-- [/pages/typography_and_bidi.html](https://531800.xyz/pages/typography_and_bidi.html): Bidirectional (BiDi) RTL text, KaTeX mathematical formulas, and vertical East Asian scripts
-- [/pages/svg_canvas_media.html](https://531800.xyz/pages/svg_canvas_media.html): SVG text nodes, Canvas rasterization, media translation dictionaries, and ARIA attributes
-- [/pages/seo_schema_llms.html](https://531800.xyz/pages/seo_schema_llms.html): Multi-entity JSON-LD @graph schemas, OpenGraph tags, and alternate hreflang clusters
+- [/](https://multilipinexuslab.531800.xyz/): Master Overview and Invariant Status
+- [/pages/dynamic_dom_and_shadow.html](https://multilipinexuslab.531800.xyz/pages/dynamic_dom_and_shadow.html): Web Components, ShadowRoot v1, MutationObserver injections, and live virtual DOM calculator
+- [/pages/forms_and_security.html](https://multilipinexuslab.531800.xyz/pages/forms_and_security.html): Nonce fields, CSRF tokens, masked credit card numbers, and validation errors
+- [/pages/typography_and_bidi.html](https://multilipinexuslab.531800.xyz/pages/typography_and_bidi.html): Bidirectional (BiDi) RTL text, KaTeX mathematical formulas, and vertical East Asian scripts
+- [/pages/svg_canvas_media.html](https://multilipinexuslab.531800.xyz/pages/svg_canvas_media.html): SVG text nodes, Canvas rasterization, media translation dictionaries, and ARIA attributes
+- [/pages/seo_schema_llms.html](https://multilipinexuslab.531800.xyz/pages/seo_schema_llms.html): Multi-entity JSON-LD @graph schemas, OpenGraph tags, and alternate hreflang clusters
 
 ## Supported Language Routes
-- English (Source): https://531800.xyz/
-- Albanian (/sq/): https://531800.xyz/sq/
-- Danish (/da/): https://531800.xyz/da/
-- Japanese (/ja/): https://ja.531800.xyz/
-- Swiss German (/de-ch/): https://531800.xyz/de-ch/
-- Arabic (/ar/): https://531800.xyz/ar/
-- Hindi (/hi/): https://531800.xyz/hi/
-- Urdu (ur subdomain): https://ur.531800.xyz/
+- English (Source): https://multilipinexuslab.531800.xyz/
+- Arabic (ar subdomain): https://ar.multilipinexuslab.531800.xyz/
+- Japanese (ja subdomain): https://ja.multilipinexuslab.531800.xyz/
+- Urdu (ur subdomain): https://ur.multilipinexuslab.531800.xyz/
